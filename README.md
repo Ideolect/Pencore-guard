@@ -131,6 +131,13 @@ Per core [ADR 0005](https://github.com/Ideolect/Securenetes/blob/main/docs/adr/0
 recognisers, which are the same Go code as the core's (T72), so both give the same answer. The TypeScript CI gate
 (`tsc --strict`, eslint, unit tests) lands in the same pull request as the first TypeScript file.
 
+From the founder's language table (the rows that touch this repository; Go is the binary):
+
+| Language | Where | Never |
+|---|---|---|
+| **TypeScript** | the browser guard | — |
+| **Go** | the binary, the `/v1` server, Enterprise, CI gates, the microVM tier | — |
+
 ## 🧪 Build and check
 
 ```sh
