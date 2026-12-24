@@ -1,14 +1,14 @@
-<!-- Ideolect · Securenetes | securenetes-guard | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
+<!-- Ideolect · Pencore | pencore-guard | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
 <div align="center">
 
 # Pencore Guard
 
 **The quietest breach is a paste. The guard is designed to stop it in the browser, and the text never leaves the machine.**
 
-[![check](https://github.com/Ideolect/securenetes-guard/actions/workflows/check.yml/badge.svg)](https://github.com/Ideolect/securenetes-guard/actions/workflows/check.yml)
+[![check](https://github.com/Ideolect/Pencore-guard/actions/workflows/check.yml/badge.svg)](https://github.com/Ideolect/Pencore-guard/actions/workflows/check.yml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-5fd0b4)](LICENSE)
 [![Built in: TypeScript](https://img.shields.io/badge/built_in-TypeScript-0b7a65)](#built-as)
-[![Platform: Pencore](https://img.shields.io/badge/platform-Pencore-07090a)](https://github.com/Ideolect/Securenetes)
+[![Platform: Pencore](https://img.shields.io/badge/platform-Pencore-07090a)](https://github.com/Ideolect/Pencore)
 
 </div>
 
@@ -16,15 +16,11 @@
 > **SOLUTION:** check the text where it is typed, before it is sent. Warn or block by company policy, and report only
 > classes and counts.
 
-[Pencore](https://github.com/Ideolect/Securenetes) is one cyber security platform against every attack. It finds sensitive data across servers, clouds
+[Pencore](https://github.com/Ideolect/Pencore) is one cyber security platform against every attack. It finds sensitive data across servers, clouds
 and code. People are the other half: one customer list pasted into a chat box undoes all of it.
 
-> [!NOTE]
-> Pencore is the new name of Securenetes. Repositories, commands and environment variables are still called
-> `securenetes`, so everything below works exactly as written.
-
 This repository holds the design and the privacy promise the extension is built to. The extension code is **not in this
-repository yet**; the recognisers it uses already run in the core (`securenetes classify`).
+repository yet**; the recognisers it uses already run in the core (`pencore classify`).
 
 ## How it works
 
@@ -63,13 +59,13 @@ TypeScript in strict mode for the extension, with the core's Go recognisers as W
 - If a feature needs the text to leave the browser, the feature is wrong.
 - Extension code arrives with its own gate in the same pull request: `tsc --strict`, eslint, unit tests, and a test
   that fails on any network call carrying input text.
-- Read the core's [`CLAUDE.md`](https://github.com/Ideolect/Securenetes/blob/main/CLAUDE.md), then [`CLAUDE.md`](CLAUDE.md) and
+- Read the core's [`CLAUDE.md`](https://github.com/Ideolect/Pencore/blob/main/CLAUDE.md), then [`CLAUDE.md`](CLAUDE.md) and
   [`docs/PRIVACY.md`](docs/PRIVACY.md) here.
 
 ## Licence and contact
 
-Apache License 2.0: [LICENSE](LICENSE). Part of [Pencore](https://github.com/Ideolect/Securenetes) by
+Apache License 2.0: [LICENSE](LICENSE). Part of [Pencore](https://github.com/Ideolect/Pencore) by
 [Ideolect](https://github.com/Ideolect) · [mhdali@storive.in](mailto:mhdali@storive.in)
 
 ---
-<sub>Ideolect · Securenetes</sub>
+<sub>Ideolect · Pencore</sub>
