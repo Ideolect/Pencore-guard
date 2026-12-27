@@ -2,15 +2,39 @@
 
 import { GuardService } from "./guard.js";
 import { isRequestMessage, type ResponseMessage } from "./messages.js";
-import { LocalPolicySource, type GuardPolicy } from "./policy.js";
+import {
+  LocalPolicySource,
+  type GuardPolicy,
+  type PolicySource,
+} from "./policy.js";
+import { PlanePolicySource } from "./plane-policy.js";
 import { WasmRecognisers } from "./recognisers.js";
 
+interface PolicyConfig {
+  readonly planeBaseURL: string;
+  readonly token?: string;
+}
+
 let servicePromise: Promise<GuardService> | undefined;
+
+async function policySource(): Promise<PolicySource> {
+  const url = chrome.runtime.getURL("policy-config.json");
+  const response = await fetch(url);
+  if (!response.ok) {
+    return new LocalPolicySource();
+  }
+  const config = (await response.json()) as Partial<PolicyConfig>;
+  if (typeof config.planeBaseURL !== "string" || config.planeBaseURL === "") {
+    return new LocalPolicySource();
+  }
+  return new PlanePolicySource(config.planeBaseURL, config.token);
+}
 
 async function service(): Promise<GuardService> {
   servicePromise ??= (async () => {
     const engine = await WasmRecognisers.load(chrome.runtime.getURL("recognisers/pencore-guard.wasm"));
-    return new GuardService(engine, new LocalPolicySource());
+    const policy = await policySource();
+    return new GuardService(engine, policy);
   })();
   return servicePromise;
 }
@@ -38,7 +62,7 @@ chrome.runtime.onMessage.addListener((message: unknown, _sender, sendResponse) =
           type: "guard.status",
           ready: true,
           engine: "core wasm",
-          policy: "local",
+          policy: "local or plane",
         } satisfies ResponseMessage);
       },
       () => {
