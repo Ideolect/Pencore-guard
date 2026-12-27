@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
-const root = join(here, "..", "..");
+const root = join(here, "..", "..", "..");
 const dist = join(root, "extension", "dist");
 
 export function distPath(name: string): string {

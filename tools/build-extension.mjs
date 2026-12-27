@@ -18,8 +18,16 @@ for (const file of readdirSync(build)) {
   }
   copyFileSync(join(build, file), join(dist, file));
 }
-copyFileSync(join(extension, "manifest.json"), join(dist, "manifest.json"));
+const manifestText = await import("node:fs/promises").then((fs) =>
+  fs.readFile(join(extension, "manifest.json"), "utf8"),
+);
+const distManifest = JSON.parse(manifestText);
+distManifest.background.service_worker = "background.js";
+distManifest.content_scripts[0].js = ["content.js"];
+distManifest.action.default_popup = "popup.html";
+writeFileSync(join(dist, "manifest.json"), `${JSON.stringify(distManifest, null, 2)}\n`);
 copyFileSync(join(extension, "popup.html"), join(dist, "popup.html"));
+copyFileSync(join(extension, "policy-config.json"), join(dist, "policy-config.json"));
 copyFileSync(
   join(extension, "recognisers", "pencore-guard.wasm"),
   join(dist, "recognisers", "pencore-guard.wasm"),
@@ -29,9 +37,7 @@ copyFileSync(
   join(dist, "recognisers", "wasm_exec.js"),
 );
 
-const manifest = JSON.parse(
-  await import("node:fs/promises").then((fs) => fs.readFile(join(extension, "manifest.json"), "utf8")),
-);
+const manifest = distManifest;
 if (manifest.manifest_version !== 3) {
   throw new Error("extension must stay Manifest V3");
 }
