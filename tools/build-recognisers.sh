@@ -27,7 +27,10 @@ cp "$repo/recognisers/wasm/main.go" "$work/cmd/guardwasm/main.go"
   GOOS="$GOOS" GOARCH="$GOARCH" CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' \
     -o "$repo/extension/recognisers/pencore-guard.wasm" ./cmd/guardwasm
 )
-cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" "$repo/extension/recognisers/wasm_exec.js"
+{
+  printf '%s\n' '# Ideolect · Pencore | pencore-guard | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)'
+  cat "$(go env GOROOT)/lib/wasm/wasm_exec.js"
+} > "$repo/extension/recognisers/wasm_exec.js"
 chmod 0644 "$repo/extension/recognisers/pencore-guard.wasm" "$repo/extension/recognisers/wasm_exec.js"
 
 digest="$(git -C "$core" ls-files "$CORE_PACKAGE" | sort | (cd "$core" && xargs sha256sum) | sha256sum | cut -d' ' -f1)"

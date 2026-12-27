@@ -2,7 +2,6 @@
 node_modules/
 lib/
 lib-test/
-extension/recognisers/wasm_exec.js
 extension/*.js
 extension/build/
 extension/dist/

@@ -20,7 +20,12 @@ export class PlanePolicySource implements PolicySource {
   readonly #token: string | undefined;
 
   constructor(planeBaseURL: string, token?: string) {
-    const endpoint = new URL(planeBaseURL);
+    let endpoint: URL;
+    try {
+      endpoint = new URL(planeBaseURL);
+    } catch {
+      throw new PolicyError("plane URL is invalid");
+    }
     if (endpoint.username !== "" || endpoint.password !== "") {
       throw new PolicyError("plane URL must not carry credentials");
     }

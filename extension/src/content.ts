@@ -15,9 +15,14 @@ export function installPasteGuard(target: Document, send: typeof sendMessage): v
     if (text === "") {
       return;
     }
-    void send({ type: "guard.scan", text, pageURL: target.location.href }).then((response) => {
-      render(target, response);
-    });
+    void send({ type: "guard.scan", text, pageURL: target.location.href }).then(
+      (response) => {
+        render(target, response);
+      },
+      () => {
+        render(target, { type: "guard.error", message: "local check failed" });
+      },
+    );
   };
   target.addEventListener("paste", check, { capture: true, passive: true });
   target.addEventListener("drop", check, { capture: true, passive: true });

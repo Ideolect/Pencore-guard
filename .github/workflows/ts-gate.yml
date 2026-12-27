@@ -23,12 +23,18 @@ jobs:
           cache: npm
       - name: install the pinned development toolchain only
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: install Chromium for the optional browser privacy gate
+        run: npx playwright install --with-deps chromium
+        continue-on-error: true
       - name: tsc --strict
         run: npm run typecheck
       - name: eslint
         run: npm run lint
       - name: build and unit tests
         run: npm test
+      - name: browser privacy gate (Chromium when available)
+        run: GUARD_BROWSER_REQUIRED=0 node extension/test/browser.mjs
+        continue-on-error: true
       - name: compiled recogniser provenance
         run: bash tools/check-recogniser.sh
       - name: every file carries the mark

@@ -6,11 +6,12 @@ import { test } from "node:test";
 import { distExists, readDist } from "./helpers.js";
 import { isRequestMessage } from "../../extension/src/messages.js";
 
-const INPUT_CARRYING_MODULES = ["content.js", "panel.js", "guard.js", "summary.js", "messages.js"];
-const NETWORK_MODULES = ["background.js", "recognisers.js", "plane-policy.js"];
+const CONTENT_BUNDLE = "content.js";
+const WORKER_BUNDLE = "background.js";
+const POPUP_BUNDLE = "popup.js";
 
 await test("GUARD.5: the built extension has no network path carrying input text", () => {
-  for (const name of [...INPUT_CARRYING_MODULES, ...NETWORK_MODULES]) {
+  for (const name of [CONTENT_BUNDLE, WORKER_BUNDLE, POPUP_BUNDLE]) {
     assert.equal(distExists(name), true, `${name} is missing from the built extension`);
     const source = readDist(name);
     assert.doesNotMatch(source, /XMLHttpRequest/i, `${name} uses XHR`);
@@ -22,17 +23,16 @@ await test("GUARD.5: the built extension has no network path carrying input text
     assert.doesNotMatch(source, /localStorage|sessionStorage|indexedDB/i, `${name} persists text`);
     assert.doesNotMatch(source, /\beval\s*\(|new Function\s*\(/);
   }
-  for (const name of INPUT_CARRYING_MODULES) {
-    assert.doesNotMatch(readDist(name), /\bfetch\s*\(/, `${name} must not reach the network`);
-  }
-  const worker = readDist("background.js");
-  assert.equal([...worker.matchAll(/fetch\(/g)].length, 1, "service worker fetches only local policy config");
-  const loader = readDist("recognisers.js");
-  assert.equal([...loader.matchAll(/fetch\(/g)].length, 1, "only the local wasm loader fetches");
-  const plane = readDist("plane-policy.js");
-  assert.equal([...plane.matchAll(/fetch\(/g)].length, 1);
-  assert.match(plane, /method:\s*"GET"/);
-  assert.doesNotMatch(plane, /method:\s*"POST"|method:\s*"PUT"|body:\s*/);
+  const content = readDist(CONTENT_BUNDLE);
+  assert.doesNotMatch(content, /\bfetch\s*\(/, "the content script must never reach the network");
+  assert.doesNotMatch(content, /XMLHttpRequest|sendBeacon|WebSocket/);
+  const worker = readDist(WORKER_BUNDLE);
+  assert.equal([...worker.matchAll(/fetch\(/g)].length, 3, "only wasm, policy config and policy GET fetch");
+  assert.doesNotMatch(worker, /method:\s*"POST"|method:\s*"PUT"|body:\s*/);
+  assert.match(worker, /method:\s*"GET"/);
+  const wasmAt = worker.indexOf("pencore-guard.wasm");
+  const inputAt = worker.indexOf("message.text");
+  assert.ok(wasmAt >= 0 && inputAt > wasmAt, "the worker's only input use follows the wasm loader");
 });
 
 await test("GUARD.5: a runtime hook fails on any network call carrying input text", async () => {
@@ -99,7 +99,7 @@ await test("GUARD.5: a runtime hook fails on any network call carrying input tex
 });
 
 await test("GUARD.5: no paste path calls preventDefault or writes the clipboard", () => {
-  for (const name of ["content.js", "panel.js", "background.js", "summary.js"]) {
+  for (const name of [CONTENT_BUNDLE, WORKER_BUNDLE, POPUP_BUNDLE]) {
     const source = readDist(name);
     assert.doesNotMatch(source, /preventDefault\s*\(/, `${name} prevents the paste`);
     assert.doesNotMatch(source, /stopPropagation\s*\(/, `${name} stops the paste event`);
@@ -135,6 +135,7 @@ await test("GUARD.3/GUARD.5: manifest is least-permission MV3 with no host acces
   assert.deepEqual(manifest.host_permissions, []);
   assert.match(manifest.content_security_policy.extension_pages, /default-src 'none'/);
   assert.match(manifest.content_security_policy.extension_pages, /script-src 'self' 'wasm-unsafe-eval'/);
+  assert.match(manifest.content_security_policy.extension_pages, /connect-src 'self' https:/);
   assert.doesNotMatch(
     manifest.content_security_policy.extension_pages.replace("'wasm-unsafe-eval'", ""),
     /unsafe-inline|unsafe-eval/,

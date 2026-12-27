@@ -71,7 +71,13 @@ export function parsePolicy(text: string): GuardPolicy {
   } catch {
     throw new PolicyError("policy is not valid JSON");
   }
-  if (!isRecord(value) || value.version !== 1 || !Array.isArray(value.classes) || !Array.isArray(value.sites)) {
+  if (
+    !isRecord(value) ||
+    value.version !== 1 ||
+    !Array.isArray(value.classes) ||
+    !Array.isArray(value.sites) ||
+    !hasOnlyKeys(value, ["version", "classes", "sites"])
+  ) {
     throw new PolicyError("policy has the wrong shape");
   }
   if (value.classes.length > KNOWN_CLASSES.length || value.sites.length > MAX_SITES) {
@@ -92,7 +98,12 @@ export function parsePolicy(text: string): GuardPolicy {
 }
 
 function parseSiteRule(value: unknown): SiteRule {
-  if (!isRecord(value) || typeof value.host !== "string" || (value.mode !== "allow" && value.mode !== "block")) {
+  if (
+    !isRecord(value) ||
+    !hasOnlyKeys(value, ["host", "mode"]) ||
+    typeof value.host !== "string" ||
+    (value.mode !== "allow" && value.mode !== "block")
+  ) {
     throw new PolicyError("site rule has the wrong shape");
   }
   const host = value.host.toLowerCase();
@@ -150,6 +161,10 @@ function isKnownClass(value: string): value is ClassName {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
+}
+
+function hasOnlyKeys(value: Record<string, unknown>, allowed: readonly string[]): boolean {
+  return Object.keys(value).every((key) => allowed.includes(key));
 }
 
 /** Policy errors carry no downloaded body or response text. */

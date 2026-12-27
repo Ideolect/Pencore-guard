@@ -14,6 +14,7 @@ export default tseslint.config(
       "coverage/**",
       "eslint.config.js",
       "tools/*.mjs",
+      "extension/test/browser.mjs",
     ],
   },
   js.configs.recommended,

@@ -1,5 +1,6 @@
 // Ideolect · Pencore | pencore-guard | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 
+import "./wasm-runtime.js";
 import { GuardService } from "./guard.js";
 import { isRequestMessage, type ResponseMessage } from "./messages.js";
 import {
