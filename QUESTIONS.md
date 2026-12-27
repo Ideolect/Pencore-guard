@@ -42,5 +42,22 @@ suite in this repository yet, so the Go gates and the ADR0005.3 TypeScript gates
 Record both yeses in this repository and accept ADR 0012 in the core. Then build GUARD.2 to GUARD.5 in
 order, one commit per step, with showing only as the paste behaviour.
 
+## Re-checked 2026-12-26 (brief 152-GUARD)
+
+The stop condition still holds. No extension code was added.
+
+- This repository's `origin/main` is `3b687feceb33ed0945835b973cded2502ed08a60`; its ADR 0012 still says
+  `Status: Proposed (2026-12-25)`, and no owner answer for GUARD.1 or this lane's TypeScript yes is recorded
+  here.
+- Core `main` is still `21873b00a5836cd48830cf102d29eb046368e84c`, the commit the brief names. Its
+  `docs/adr/` index contains 0001 to 0011 only: there is no accepted ADR 0012.
+- Core ADR 0005 is Accepted and names TypeScript for the browser extension. That is not the founder's
+  lane-specific written yes required by section 3 of this brief. No such yes was found in core `main`.
+- `bash tools/check-mark.sh` passed: `PASS: every tracked file carries the mark` (exit 0). `git diff --check`
+  passed with no output (exit 0).
+- The Go gates are NOT RUN: there is no `go.mod`, `cmd/`, `internal/` or `pkg/` in this repository. The
+  TypeScript gate, eslint, unit tests and privacy tests are NOT RUN: no extension or toolchain may land
+  before both yeses.
+
 ---
 <sub>Ideolect · Pencore</sub>
