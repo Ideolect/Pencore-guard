@@ -1,7 +1,7 @@
 <!-- Ideolect · Pencore | pencore-guard | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
 # 0012: The browser guard's edition
 
-- Status: Proposed (2026-12-25)
+- Status: Accepted (2026-12-27)
 - Decider: the founder
 
 ## Context
@@ -23,35 +23,36 @@ WebAssembly. It reads site and class policy from the plane over `/v1`, shows the
 contains, and reports only class, count and approved or blocked site. Enterprise does not receive a
 second copy of the extension or a different set of recognisers.
 
-The extension does not stop a paste in this proposal. It shows the finding and the company's policy;
-whether policy may ever stop a paste remains the founder's separate open decision (master section 14).
+The extension does not stop a paste. It shows the finding and the company's policy; the founder's
+section-14 answer of 2026-12-27 is showing only, so the stop-or-warn question is closed for this build.
 
-This decision takes effect only when the founder accepts it and the accepted ADR is recorded in the
-core. Until then there is no extension code, no TypeScript toolchain and no policy client in this
-repository.
+The founder accepted this ADR on 2026-12-27 and recorded both yeses in `ANSWERS.md`: the guard stays in
+this public repository, and TypeScript strict is approved for this lane under ADR 0005. The core's copy
+of ADR 0012 follows in a later core pull request; it does not block this repository. This accepted copy
+is the edition decision for the public guard.
 
 ## Consequences
 
 - One public implementation keeps the browser answer equal to `pencore classify`, with no private fork.
-- The public repository carries the privacy promise, the extension and its tests; the core still owns
-the recogniser source and the edition ADR.
-- The first TypeScript change must bring the ADR0005.3 gate in the same pull request: `tsc --strict`,
-eslint and unit tests. The privacy suite must fail on any network request that carries input text.
-- If the founder chooses Enterprise instead, this ADR must be replaced or superseded before code is
-written, and the owned paths and distribution model must be named again.
-- NOT RUN: no extension, WebAssembly adapter, policy client, TypeScript gate or privacy test exists yet.
+- The public repository carries the privacy promise, the extension and its tests. The core still owns
+  the recogniser source and receives its accepted copy of this ADR in a later core pull request.
+- The first TypeScript change brings the ADR0005.3 gate in the same pull request: `tsc --strict`, eslint
+  and unit tests. The privacy suite must fail on any network request that carries input text.
+- The extension ships with a compiled WebAssembly recogniser artifact built from a pinned core commit.
+  Core Go source is never copied into this public repository.
+- Paste handling is showing only; no code path cancels, rewrites or blocks a paste.
 
 ## Alternatives considered
 
-- **Enterprise only.** Rejected in this proposal: the browser guard's privacy promise and shared
-  recognisers benefit from one public implementation, and the master roadmap already lists
-  `Pencore-guard` as public. The founder may choose this instead when deciding GUARD.1.
+- **Enterprise only.** Rejected by the founder on 2026-12-27: the browser guard's privacy promise and
+  shared recognisers stay in one public implementation, as the master roadmap already lists
+  `Pencore-guard` as public.
 - **Two editions with different recognisers.** Rejected: the browser and the core could disagree about
 the same text, which breaks the one-answer rule.
 - **A browser-only recogniser implementation.** Rejected: it would drift from the core and would need a
 second test corpus; ADR 0005 assigns shared recognisers to Go compiled to WebAssembly.
-- **Block the paste now.** Rejected for this build: the founder's stop-or-warn decision is open, so the
-safe default is showing only.
+- **Block the paste now.** Rejected: the founder's 2026-12-27 answer is showing only, so the guard
+  displays classes, counts and the company's policy and never stops a paste.
 
 ---
 <sub>Ideolect · Pencore</sub>
