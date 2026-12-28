@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Ideolect · Pencore | pencore-guard | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
-# Every tracked text file carries the Ideolect · Pencore mark (licence texts and binary archives excepted).
+# Every tracked text file carries the Ideolect · Pencore mark (licence texts, binary archives and the generated npm lock excepted).
 set -euo pipefail
 mark="Ideolect · Pencore"
 fail=0
 while IFS= read -r f; do
   case "$f" in
-    LICENSE|*.zip|*.png|*.jpg|*.svg|*.ico) continue ;;
+    LICENSE|*.zip|*.png|*.jpg|*.svg|*.ico|*.wasm|package-lock.json) continue ;;
   esac
   if ! grep -qF "$mark" "$f"; then
     echo "SOLUTION: add the Ideolect · Pencore header to $f (copy it from any other file in this repository)"

@@ -1,0 +1,27 @@
+{
+  "//": "Ideolect · Pencore | pencore-guard | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)",
+  "name": "pencore-guard",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Pencore browser guard: local-only recognisers, showing only, no paste blocking",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build-extension.mjs",
+    "typecheck": "tsc --strict --noEmit -p extension/tsconfig.json && tsc --strict --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "npm run build && tsc -p tsconfig.json && node --test lib-test/extension/test/*.test.js",
+    "test:browser": "node extension/test/browser.mjs",
+    "check": "npm run typecheck && npm run lint && npm test && bash tools/check-recogniser.sh && bash tools/check-mark.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/chrome": "0.3.10",
+    "@types/node": "26.6.12",
+    "esbuild": "0.28.1",
+    "eslint": "10.1.0",
+    "playwright": "1.66.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.58.0"
+  }
+}

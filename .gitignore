@@ -1,8 +1,9 @@
 # Ideolect · Pencore | pencore-guard | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
-.env
-.env.*
-*.pem
-*.key
-*.snk
-secrets/
-.DS_Store
+node_modules/
+lib/
+lib-test/
+extension/*.js
+extension/build/
+extension/dist/
+*.log
+npm-debug.log*

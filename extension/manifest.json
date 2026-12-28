@@ -1,0 +1,29 @@
+{
+  "//": "Ideolect · Pencore | pencore-guard | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)",
+  "manifest_version": 3,
+  "name": "Pencore Guard",
+  "version": "0.1.0",
+  "description": "Shows what sensitive data a paste contains. Local recognisers only; showing only, never stops a paste.",
+  "minimum_chrome_version": "116",
+  "permissions": [],
+  "host_permissions": [],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  },
+  "background": {
+    "service_worker": "build/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["build/content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Pencore Guard: showing only",
+    "default_popup": "build/popup.html"
+  }
+}
